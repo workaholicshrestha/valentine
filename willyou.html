@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff4e8d, #ff9a9e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      color: white;
+      font-size: 2.6rem;
+      margin-bottom: 40px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 14px 32px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: white;
+      color: #ff4e8d;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      background: #ff2f6d;
+      color: white;
+      position: relative;
+    }
+
+    #no.escape {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transition: left 0.25s ease, top 0.25s ease;
+    }
+
+    .why-text {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.8rem;
+      color: white;
+      animation: pop 0.4s ease forwards;
+    }
+
+    .message {
+      display: none;
+      margin-top: 40px;
+      font-size: 2rem;
+      color: white;
+      animation: pop 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No 💔</button>
+    </div>
+
+    <div class="why-text" id="whyText">
+      Whyyy? 🥺💔
+    </div>
+
+    <div class="message" id="message">
+      Yayyy! 🥰❤️  
+      Best Valentine Ever!
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const whyText = document.getElementById("whyText");
+
+    let escaped = false;
+    let noCount = 0;
+
+    function moveButton() {
+      noCount++;
+
+      // First escape: detach from layout
+      if (!escaped) {
+        const rect = noBtn.getBoundingClientRect();
+        noBtn.classList.add("escape");
+        noBtn.style.left = rect.left + "px";
+        noBtn.style.top = rect.top + "px";
+        escaped = true;
+      }
+
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = `${Math.max(padding, x)}px`;
+      noBtn.style.top = `${Math.max(padding, y)}px`;
+
+      // Show ONLY on 5th attempt
+      if (noCount === 5) {
+        whyText.style.display = "block";
+      }
+
+      // Hide on 6th and beyond
+      if (noCount >= 6) {
+        whyText.style.display = "none";
+      }
+    }
+
+    noBtn.addEventListener("mouseenter", moveButton);
+    noBtn.addEventListener("click", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      whyText.style.display = "none";
+    });
+  </script>
+</body>
+</html>
